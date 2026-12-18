@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PacketLens — Zero-Install Browser PCAP, PCAPNG &amp; HAR Analyzer</title>
+  <meta name="description" content="Inspect .pcap, .pcapng, and .har network captures 100% locally in your browser. Protocol dissection, DNS & TLS SNI extraction, traffic timeline, and defensive security anomaly alerts." />
+  <meta property="og:title" content="PacketLens — Browser PCAP, PCAPNG & HAR Traffic Analyzer" />
+  <meta property="og:description" content="Zero-install, 100% client-side Sniffnet alternative for inspecting network captures and detecting beaconing, suspicious ports, DNS anomalies, and cleartext credentials." />
+  <meta property="og:image" content="https://imtiazcyou.github.io/packet-lens/assets/banner.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://imtiazcyou.github.io/packet-lens/assets/banner.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="top-accent"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="3" width="20" height="18" rx="3" stroke="#14B8A6" stroke-width="1.8"/>
+            <path d="M5 15L8.5 11L11.5 14L15 8.5L19 13" stroke="#C5A059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="15" cy="8.5" r="2" fill="#D97706"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">PacketLens</div>
+          <div class="brand-sub" data-i18n="brandSub">Zero-Install Browser PCAP &amp; HAR Analyzer</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="privacy-pill" data-i18n="localOnly">100% Local · No Upload</span>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="btnLangEn" class="lang-btn active" type="button">EN</button>
+          <button id="btnLangBn" class="lang-btn" type="button">বাংলা</button>
+        </div>
+        <a class="gh-link" href="https://github.com/imtiazcyou/packet-lens" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Ethical Defensive-Use Notice -->
+    <section class="ethics-banner" role="note">
+      <strong data-i18n="ethicsTitle">Defensive &amp; Educational Use Only:</strong>
+      <span data-i18n="ethicsBody">All .pcap, .pcapng, and .har files are parsed strictly inside your browser memory and never leave your device. Analyze only captures from networks or systems you own or are explicitly authorized to inspect.</span>
+    </section>
+
+    <!-- Upload & Quick Samples -->
+    <section class="intake-grid">
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload PCAP, PCAPNG, or HAR file">
+        <input id="fileInput" type="file" accept=".pcap,.pcapng,.cap,.har,.json" hidden />
+        <div class="drop-icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+            <path d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5" stroke="#14B8A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 16.5V18C4 19.1 4.9 20 6 20H18C19.1 20 20 19.1 20 18V16.5" stroke="#8C9A96" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="drop-title" data-i18n="dropTitle">Drop a .pcap, .pcapng, or .har file here</div>
+        <div class="drop-sub" data-i18n="dropSub">Or click to browse from your computer — processed offline in milliseconds</div>
+        <div id="errorBox" class="error-box" hidden></div>
+      </div>
+
+      <div class="samples-card">
+        <div class="card-kicker" data-i18n="samplesKicker">INSTANT 1-CLICK SAMPLES</div>
+        <p class="samples-desc" data-i18n="samplesDesc">Try PacketLens immediately with genuine Wireshark-compatible binary captures and a browser HAR trace:</p>
+        <div class="sample-buttons">
+          <button class="sample-btn" data-sample="beacon" type="button">
+            <span class="sample-tag tag-high">ALERT DEMO</span>
+            <span class="sample-label" data-i18n="sampleBeacon">Suspicious C2 Beacon (.pcap)</span>
+            <span class="sample-meta">Port 4444 · Periodic 5s · DNS Tunnel · Basic Auth</span>
+          </button>
+          <button class="sample-btn" data-sample="normal" type="button">
+            <span class="sample-tag tag-teal">HEALTHY</span>
+            <span class="sample-label" data-i18n="sampleNormal">Normal Web &amp; DNS (.pcap)</span>
+            <span class="sample-meta">DNS A/Resp · TLS 1.2+ SNI · TCP · ICMP</span>
+          </button>
+          <button class="sample-btn" data-sample="har" type="button">
+            <span class="sample-tag tag-gold">HAR 1.2</span>
+            <span class="sample-label" data-i18n="sampleHar">Browser API Trace (.har)</span>
+            <span class="sample-meta">500 Error · 1.85s Latency · Cleartext Token · Tracker</span>
+          </button>
+        </div>
+        <div class="sample-downloads">
+          <span data-i18n="downloadSamples">Download raw files:</span>
+          <a href="./samples/suspicious-c2-beacon.pcap" download>suspicious-c2-beacon.pcap</a> ·
+          <a href="./samples/web-dns-normal.pcap" download>web-dns-normal.pcap</a> ·
+          <a href="./samples/api-trace.har" download>api-trace.har</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Capture Bar -->
+    <section id="workspace" class="workspace" hidden>
+      <div class="capture-bar">
+        <div class="capture-meta">
+          <span id="captureFormatBadge" class="format-badge">PCAP</span>
+          <h1 id="captureFileName" class="capture-title">suspicious-c2-beacon.pcap</h1>
+          <span id="captureNote" class="capture-note"></span>
+        </div>
+        <div class="export-actions">
+          <button id="btnExportJson" class="action-btn" type="button" data-i18n="exportJson">Export JSON Report</button>
+          <button id="btnExportCsv" class="action-btn action-btn-secondary" type="button" data-i18n="exportCsv">Export CSV Table</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <!-- Timeline + Protocol Breakdown -->
+      <section class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 data-i18n="timelineTitle">Traffic Timeline</h2>
+            <span id="timelineMeta" class="panel-meta"></span>
+          </div>
+          <div id="timelineChart" class="timeline-chart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 data-i18n="protocolTitle">Protocol Breakdown</h2>
+            <span id="protocolMeta" class="panel-meta"></span>
+          </div>
+          <div id="protocolBar" class="protocol-bar"></div>
+          <div id="protocolList" class="protocol-list"></div>
+        </div>
+      </section>
+
+      <!-- Defensive Security Alerts -->
+      <section class="panel alerts-panel">
+        <div class="panel-head">
+          <h2 data-i18n="alertsTitle">Defensive Security Alerts</h2>
+          <div class="alert-filter-info">
+            <span id="alertsSummary" class="panel-meta"></span>
+            <button id="btnClearAlertFilter" class="link-btn" type="button" hidden data-i18n="clearFilter">Clear alert filter</button>
+          </div>
+        </div>
+        <div id="alertsContainer" class="alerts-grid"></div>
+      </section>
+
+      <!-- Top Talkers, Ports, DNS & Hosts -->
+      <section class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 data-i18n="talkersTitle">Top Talkers &amp; Destination Ports</h2>
+            <div class="sub-tabs">
+              <button class="sub-tab active" data-left-tab="talkers" type="button" data-i18n="tabTalkers">Talkers</button>
+              <button class="sub-tab" data-left-tab="ports" type="button" data-i18n="tabPorts">Ports</button>
+            </div>
+          </div>
+          <div id="leftTableContainer" class="mini-table-wrap"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 data-i18n="hostsTitle">DNS Queries &amp; TLS / HTTP Hosts</h2>
+            <div class="sub-tabs">
+              <button class="sub-tab active" data-right-tab="hosts" type="button" data-i18n="tabHosts">Hosts / SNI</button>
+              <button class="sub-tab" data-right-tab="dns" type="button" data-i18n="tabDns">DNS Queries</button>
+            </div>
+          </div>
+          <div id="rightTableContainer" class="mini-table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- Packet / Request Explorer + Detail Inspector -->
+      <section class="explorer-grid">
+        <div class="panel explorer-table-panel">
+          <div class="panel-head explorer-head">
+            <h2 data-i18n="recordsTitle">Packet &amp; Request Explorer</h2>
+            <div class="explorer-controls">
+              <input id="searchInput" class="search-input" type="search" placeholder="Filter IP, host, port, info..." />
+              <select id="protoFilter" class="proto-select" aria-label="Filter by protocol">
+                <option value="ALL">All Protocols</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="records-table">
+              <thead id="recordsHead"></thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+          <div id="recordsFooter" class="table-footer"></div>
+        </div>
+
+        <aside class="panel inspector-panel">
+          <div class="panel-head">
+            <h2 data-i18n="inspectorTitle">Packet / Request Inspector</h2>
+            <span id="inspectorId" class="panel-meta"></span>
+          </div>
+          <div id="inspectorContent" class="inspector-body"></div>
+        </aside>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="brand-gold">MD IMTIAZ</strong> · Build Smart. Stay Secure. Think Ahead. Keep Innovating.
+      </div>
+      <div>
+        Open-source MIT · <a href="https://github.com/imtiazcyou/packet-lens" target="_blank" rel="noopener noreferrer">github.com/imtiazcyou/packet-lens</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

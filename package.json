@@ -1,0 +1,39 @@
+{
+  "name": "packet-lens",
+  "version": "1.0.0",
+  "description": "Zero-install browser PCAP, PCAPNG & HAR network traffic analyzer with defensive security anomaly detection.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./pcap": "./src/pcap.mjs",
+    "./har": "./src/har.mjs",
+    "./analyzer": "./src/analyzer.mjs",
+    "./samples": "./src/samples.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build:samples": "node scripts/generate-samples.mjs",
+    "sync:docs": "node scripts/sync-docs.mjs",
+    "build": "node scripts/generate-samples.mjs && node scripts/sync-docs.mjs"
+  },
+  "keywords": [
+    "pcap",
+    "pcapng",
+    "har",
+    "network-analyzer",
+    "packet-inspector",
+    "cybersecurity",
+    "defensive-security",
+    "dns",
+    "tls-sni",
+    "sniffnet-alternative"
+  ],
+  "author": "Md Imtiaz <https://github.com/imtiazcyou>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/imtiazcyou/packet-lens.git"
+  },
+  "homepage": "https://imtiazcyou.github.io/packet-lens/"
+}
